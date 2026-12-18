@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NOVA STORE – Enterprise Deployment Platform
+
+A demonstration e-commerce platform built to practice production deployment, CI/CD automation, containerization, and deployment security.
+
+## Project Overview
+
+NOVA STORE is an online store prototype developed with Next.js, React, TypeScript, and Tailwind CSS.
+
+### Features
+- Homepage and product catalogue
+- Product detail pages
+- Shopping cart using browser local storage
+- Demo login and registration pages
+- Product inventory dashboard
+- Custom error and 404 pages
+
+## Technology Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- Docker
+- GitHub Actions
+- Vitest
+- ESLint
+- Vercel (planned deployment platform)
+- Sentry (planned monitoring integration)
+
+## Requirements
+
+- Node.js 24
+- npm
+- Docker Desktop (for container deployment)
 
 ## Getting Started
 
-First, run the development server:
+Clone the repository:
+
+```bash
+git clone https://github.com/omerr420/enterprise-deployment-platform.git
+cd enterprise-deployment-platform
+```
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Create your local environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run lint` | Run ESLint |
+| `npm run test` | Run unit tests |
+| `npm run build` | Create production build |
+| `npm start` | Start production server |
 
-## Learn More
+## Docker Deployment
 
-To learn more about Next.js, take a look at the following resources:
+Build the Docker image:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+docker build -t nova-store:latest .
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run the container:
 
-## Deploy on Vercel
+```bash
+docker run -p 3000:3000 nova-store:latest
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open http://localhost:3000.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## CI/CD
+
+GitHub Actions workflow is located at `.github/workflows/ci.yml`.
+
+It runs:
+- Unit tests
+- ESLint
+- Production build
+- npm security audit
+
+The workflow is triggered by pushes and pull requests targeting `main` and `develop`.
+
+## Environment Variables
+
+See `.env.example` for the required variable names.
+
+Never commit real credentials, API keys, or secrets. Configure production secrets in the deployment platform.
+
+## Security
+
+The project configures several HTTP security headers and uses a non-root user in its Docker runtime.
+
+Dependency auditing is performed with `npm audit`.
+
+## Current Limitations
+
+This is a demonstration project, not a production-ready online store.
+
+- Login and registration are demo interfaces; real authentication is not implemented.
+- The cart uses browser local storage.
+- Payment processing is not implemented.
+- Admin authorization is not implemented.
+- Sentry, analytics, and Core Web Vitals integrations require configuration.
+- Staging and production deployment automation remain to be implemented.
+
+No PCI DSS compliance is claimed.
+
+## Deployment Documentation
+
+See [DEPLOYMENT-INSIGHTS.md](./DEPLOYMENT-INSIGHTS.md) for deployment architecture, environments, CI/CD, security, and production-readiness notes.
+
+## Repository
+
+https://github.com/omerr420/enterprise-deployment-platform
